@@ -29,8 +29,8 @@ C# en .NET, Umbraco, Azure, Docker, GitHub Actions en Astro. Eerder werkte ik oo
 
 ## Certificaten
 
+- **Umbraco Certified Expert**, behaald in april 2026 en geldig tot 1 april 2028. [Bekijk het certificaat op umbraco.com](https://umbraco.com/training/certified-developers/developer/?uid=45136).
 - **Microsoft Certified: Azure Developer Associate** (AZ-204), behaald op 29 april 2024 en geldig tot 30 april 2027. [Bekijk het certificaat op Microsoft Learn](https://learn.microsoft.com/en-us/users/maikelvreugde-2951/credentials/9a8a2675a7ed3e0d). Wat ik ervoor bouwde, staat bij de [AZ-204-oefeningen](/projects/az-204/).
-- **Umbraco Certified Expert**, geldig tot 1 april 2028. [Bekijk het certificaat op umbraco.com](https://umbraco.com/training/certified-developers/developer/?uid=45136).
 - **Microsoft Certified Professional** en **Programming in C#** (examen 70-483), behaald in maart 2015.
 
 ## Contact
