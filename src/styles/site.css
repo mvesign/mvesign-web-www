@@ -45,6 +45,89 @@ main { padding-block: 2.5rem 3rem; }
 .footer ul { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-block: 1.5rem; list-style: none; font-size: var(--mv-font-size-small); }
 .footer a { color: var(--mv-muted); }
 
+/* De intro op de home: tekst en knoppen, met daarnaast (op een telefoon eronder) de code. */
+.intro { display: grid; gap: 2rem; align-items: center; padding-block: 1rem 0.5rem; }
+@media (min-width: 56rem) { .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; } }
+.intro h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.02em; line-height: 1.1; }
+.intro-dot { color: var(--mv-accent); }
+.intro-lead { margin: 0 0 1.5rem; font-size: 1.15rem; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--mv-button);
+  border-radius: var(--mv-radius);
+  color: var(--mv-link);
+  font-weight: var(--mv-font-weight-semibold);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.button:hover { background: var(--mv-soft); text-decoration: underline; text-underline-offset: 0.25em; }
+.button-primary, .button-primary:hover { background: var(--mv-button); color: var(--mv-on-button); }
+
+/* Het codevenster is in licht en donker donker, zoals een editor: goud op wit haalt het
+   contrast niet. Daarom de donkere kleuren uit de huisstijl, ook als het systeem licht is. */
+.intro-code {
+  --per-char: 9ms;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--mv-dark-line);
+  border-radius: calc(2 * var(--mv-radius));
+  background: var(--mv-dark-surface);
+  color: var(--mv-dark-text);
+}
+.intro-code figcaption {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--mv-dark-line);
+  background: var(--mv-dark-bar);
+  color: var(--mv-dark-muted);
+  font-family: var(--mv-font-mono);
+  font-size: var(--mv-font-size-small);
+}
+.intro-code figcaption::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--mv-dark-error);
+  box-shadow: 1rem 0 var(--mv-dark-accent), 2rem 0 var(--mv-dark-ok);
+}
+.intro-code pre { margin: 0; padding: 1.25rem clamp(1rem, 3vw, 1.5rem); border: 0; border-radius: 0; line-height: 1.7; }
+.intro-code code { font-size: clamp(0.75rem, 2.4vw, 0.95rem); }
+.intro-code .line { display: block; width: fit-content; }
+.intro-code .tok-kw { color: var(--mv-dark-link); }
+.intro-code .tok-type, .intro-code .tok-num { color: var(--mv-dark-accent); }
+.intro-code .tok-str { color: var(--mv-dark-ok); }
+.intro-code a { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.25em; }
+.intro-code a:not([class]) { color: var(--mv-dark-text-strong); }
+.intro-code a:hover { text-decoration-style: solid; }
+.intro-cursor { display: none; }
+
+/* Elke regel verschijnt teken voor teken, na de regels ervoor; daarna knippert de cursor.
+   Wie minder beweging wil, ziet de code meteen, zonder cursor. Een link met focus staat
+   altijd in beeld. Alleen backwards: na de animatie valt een regel terug op zijn gewone
+   stijl. Met both bleef bij een korte regel (};) door afronding de laatste stap soms hangen. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-code .line {
+    animation: intro-type calc(var(--chars) * var(--per-char)) steps(var(--chars), end) calc(300ms + var(--start) * var(--per-char)) backwards;
+  }
+  .intro-code .line:focus-within { animation: none; }
+  .intro-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.15em;
+    vertical-align: text-bottom;
+    background: var(--mv-dark-accent);
+    animation: intro-blink 1s steps(1) infinite;
+  }
+}
+@keyframes intro-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes intro-blink { 50% { opacity: 0; } }
+
 .meta-line { margin: 0.25rem 0 0; color: var(--mv-muted); font-size: var(--mv-font-size-small); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
@@ -147,7 +230,7 @@ main { padding-block: 2.5rem 3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .card-cta span { transition: none; }
+  .card, .card-cta span, .button { transition: none; }
 }
 
 .prose { overflow-wrap: break-word; }

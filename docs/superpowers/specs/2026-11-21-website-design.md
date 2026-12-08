@@ -128,7 +128,7 @@ De schema's staan in `src/content.config.ts`. Mist een verplicht veld of heeft e
 
 | Pad | Inhoud |
 |---|---|
-| `/` | Twee of drie zinnen over jou, en twee carousels: hooguit vijf van de nieuwste notities en hooguit vijf van de nieuwste projecten (tot 23 november 2026: drie projecten, als lijst) |
+| `/` | Een intro met een kop, een paar zinnen over jou, twee knoppen (*Over mij* en GitHub) en een codevenster dat je als C#-object voorstelt (zie *Opmaak*). Daaronder twee carousels: hooguit vijf van de nieuwste notities en hooguit vijf van de nieuwste projecten. (Tot 23 november 2026: drie projecten, als lijst. Tot 8 december 2026 was de intro een kop met één alinea; die viel niet op.) |
 | `/notes/` | Alle notities, nieuwste eerst, als blokken: datum, titel, beschrijving, tags |
 | `/notes/<slug>/` | Titel, datum, tags en de tekst. Onderaan "Bekijk de code op GitHub" (als `source` is ingevuld) en "Bekijk deze pagina op GitHub" (naar `https://github.com/mvesign/mvesign-web-www/blob/main/src/content/notes/<slug>.md`) |
 | `/projects/` | Alle projecten, nieuwste jaar eerst, daarna op titel, als blokken: titel, jaar, stack, beschrijving |
@@ -155,6 +155,10 @@ De schema's staan in `src/content.config.ts`. Mist een verplicht veld of heeft e
 - **Lezen:** lopende tekst gebruikt de volle breedte van de inhoud en past ook op een telefoon. (Tot 23 november 2026 was lopende tekst ongeveer 70 tekens breed; in de bredere layout bleef rechts dan veel ruimte leeg.)
 - **Blokken:** de overzichten tonen een grid van blokken, drie naast elkaar op desktop. Een blok heeft één link, in de titel, die het hele blok bedekt; de oproep onderaan ("Lees de notitie", "Bekijk het project") is alleen beeld.
 - **Carousels op de home:** alleen CSS, een rij met `scroll-snap` die je met vegen, het trackpad of het toetsenbord scrollt. Pijlen en stippen komen van `::scroll-button` en `::scroll-marker`, in browsers die dat kunnen; elders blijft de rij gewoon scrollbaar. Stippen verschijnen alleen als er iets te scrollen is.
+- **Intro op de home** (sinds 8 december 2026): links de kop, de tekst en de knoppen, rechts (op een telefoon eronder) een codevenster `Maikel.cs` met een `new Developer { … }`.
+  - Vijf woorden in de code zijn links: `Developer` naar Over mij, `"Umbraco"` en `"AZ-204"` naar hun project, `"Umbraco Expert"` naar het certificaat op umbraco.com, en `cancellationToken` naar de notitie daarover.
+  - De code staat als tokens in `IntroCode.astro`; Astro telt de tekens per regel. Met CSS (`clip-path` en `steps()`) verschijnt elke regel teken voor teken, daarna knippert een cursor. Met `prefers-reduced-motion` staat alles er meteen, zonder cursor. De tekst staat vanaf het begin in de HTML.
+  - Het venster is in licht en donker donker, met de `--mv-dark-`-kleuren uit de huisstijl: goud op wit haalt het contrast niet. Geen Shiki: dat brengt de kleuren van zijn eigen thema mee en kan geen links in de code zetten.
 - **Code:** Shiki bij het bouwen, met beide thema's. CSS kiest het thema met `prefers-color-scheme`, net als `tokens.css`. Het lettertype is `--mv-font-mono`.
 - **JavaScript:** geen. De build bevat geen `<script>`; een test bewaakt dat.
 

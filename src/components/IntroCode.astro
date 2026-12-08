@@ -1,0 +1,47 @@
+---
+// De intro als C#-code: een codevenster met een paar woorden die naar een pagina linken.
+// Elk stuk tekst heeft een soort, voor de kleur, en soms een link. Astro telt per regel de
+// tekens; de CSS laat elke regel daarmee teken voor teken verschijnen, na de regels ervoor.
+import { SITE } from '../site';
+
+type Kind = 'kw' | 'type' | 'str' | 'num';
+type Token = { text: string; kind?: Kind; href?: string };
+
+const kw = (text: string): Token => ({ text, kind: 'kw' });
+const type = (text: string, href?: string): Token => ({ text, kind: 'type', href });
+const str = (text: string, href?: string): Token => ({ text, kind: 'str', href });
+const num = (text: string): Token => ({ text, kind: 'num' });
+const plain = (text: string, href?: string): Token => ({ text, href });
+
+const code: Token[][] = [
+  [kw('var'), plain(' maikel = '), kw('new'), plain(' '), type('Developer', '/about/')],
+  [plain('{')],
+  [plain('    Role = '), str('"Senior software developer"'), plain(',')],
+  [plain('    Employer = '), str('"TrueLime, Breda"'), plain(',')],
+  [plain('    Stack = ['), str('"C#"'), plain(', '), str('".NET"'), plain(', '), str('"Umbraco"', '/projects/umbraco-training/'), plain('],')],
+  [plain('    Certified = ['), str('"AZ-204"', '/projects/az-204/'), plain(', '), str('"Umbraco Expert"', SITE.links.umbracoCertificate), plain('],')],
+  [plain('    Since = '), num('2011'), plain(',')],
+  [plain('};')],
+  [plain(' ')],
+  [kw('await'), plain(' maikel.'), type('ShipAsync'), plain('('), plain('cancellationToken', '/notes/dotnetcore-cancellation-tokens/'), plain(');')],
+];
+
+// De cursor achter de laatste regel telt als één teken.
+let start = 0;
+const lines = code.map((tokens, index) => {
+  const last = index === code.length - 1;
+  const chars = tokens.reduce((sum, token) => sum + token.text.length, 0) + (last ? 1 : 0);
+  const line = { tokens, last, style: `--chars: ${chars}; --start: ${start}` };
+  start += chars;
+  return line;
+});
+---
+<figure class="intro-code">
+  <figcaption>Maikel.cs</figcaption>
+  <pre><code>{lines.map((line) => (
+    <span class="line" style={line.style}>{line.tokens.map((token) => {
+      const cls = token.kind ? `tok-${token.kind}` : undefined;
+      return token.href ? <a class={cls} href={token.href}>{token.text}</a> : cls ? <span class={cls}>{token.text}</span> : token.text;
+    })}{line.last && <span class="intro-cursor" aria-hidden="true"></span>}</span>
+  ))}</code></pre>
+</figure>
