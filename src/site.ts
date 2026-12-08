@@ -6,5 +6,6 @@ export const SITE = {
     github: 'https://github.com/mvesign',
     linkedin: 'https://www.linkedin.com/in/maikelvreugde/',
     stackoverflow: 'https://stackoverflow.com/users/11607650/mvesign',
+    umbracoCertificate: 'https://umbraco.com/training/certified-developers/developer/?uid=45136',
   },
 } as const;

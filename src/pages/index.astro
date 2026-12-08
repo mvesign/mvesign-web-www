@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import IntroCode from '../components/IntroCode.astro';
 import NoteList from '../components/NoteList.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { getNotes, getProjects } from '../lib/content';
+import { SITE } from '../site';
 
 // Elke carousel op de home toont hooguit zoveel blokken.
 const HOME_MAX = 5;
@@ -11,9 +13,16 @@ const notes = (await getNotes()).slice(0, HOME_MAX);
 const projects = (await getProjects()).slice(0, HOME_MAX);
 ---
 <Base description="Notities en projecten van Maikel, developer met C#, .NET en Umbraco.">
-  <section class="intro">
-    <h1>Hoi, ik ben Maikel</h1>
-    <p>Ik ben developer en werk vooral met C#, .NET en Umbraco. Hier laat ik zien wat ik bouw: korte notities over problemen die ik tegenkwam, en de projecten waar ik aan werk.</p>
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro-text">
+      <h1 id="intro-title">Hoi, ik ben Maikel<span class="intro-dot">.</span></h1>
+      <p class="intro-lead">Ik ben senior developer bij TrueLime en bouw backends in .NET en websites in Umbraco. Hier schrijf ik op wat ik onderweg tegenkom, en laat ik zien waar ik aan werk.</p>
+      <ul class="intro-actions">
+        <li><a class="button button-primary" href="/about/">Over mij</a></li>
+        <li><a class="button" href={SITE.links.github}>GitHub</a></li>
+      </ul>
+    </div>
+    <IntroCode />
   </section>
   <section class="rail-section" aria-labelledby="nieuwste-notities">
     <div class="section-head">
