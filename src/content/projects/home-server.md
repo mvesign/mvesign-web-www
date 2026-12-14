@@ -1,6 +1,6 @@
 ---
 title: Home server als GitOps-repo
-description: 'Een Ubuntu-server met tien Docker Compose-stacks, volledig beschreven in Git. Eén commando haalt main op, controleert de host en rolt uit. Met monitoring, runbooks en CI.'
+description: 'Een Ubuntu-server met elf Docker Compose-stacks, volledig beschreven in Git. Eén commando haalt main op, controleert de host en rolt uit. Met monitoring, runbooks en CI.'
 year: 2026
 stack: [Ubuntu Server, Docker Compose, Traefik, WireGuard, Gatus, Bash, Renovate]
 ---
@@ -12,13 +12,14 @@ Het repo is privé, omdat het mijn eigen netwerk beschrijft. Deze pagina gaat ov
 
 ## Wat erop draait
 
-Tien stacks, samen 21 containers:
+Elf stacks, samen 23 containers:
 
 - Traefik als reverse proxy, met een wildcard-certificaat van Let's Encrypt;
 - AdGuard Home voor DNS en het blokkeren van advertenties;
 - Nextcloud, met een eigen image (het officiële plus ffmpeg), een cron-container, PostgreSQL en Redis;
 - Paperless-ngx, met PostgreSQL, Redis, Tika en Gotenberg;
 - Home Assistant, met een Matter-server;
+- ESPHome, voor de firmware van eigen apparaten, zoals de [garagedeur](/projects/garagedeur/);
 - een eigen nieuwsapp in Python, die elk uur RSS-feeds ophaalt, op titel filtert en elke ochtend een overzicht mailt;
 - Gatus voor de monitoring, Scrutiny voor de SMART-historie van de schijven en Homepage als dashboard;
 - een Postfix-relay, de enige plek die de gegevens van de mailbox kent.
@@ -56,19 +57,19 @@ Terugdraaien is een revert in Git, plus de back-up van die app. Hoe dat per app 
 
 ## Monitoring
 
-Gatus doet 14 checks, elk kwartier: HTTP met voorwaarden op de JSON in het antwoord, DNS, TCP, de status van WireGuard en de geldigheid van het certificaat. Bij minder dan 21 dagen komt er een mail. De HTTP-checks lopen via Traefik, dus één check test de proxy, het certificaat en de service samen. Een mail komt pas na twee mislukte checks op rij, zodat een herstart tijdens een uitrol geen vals alarm geeft.
+Gatus doet 16 checks, elk kwartier: HTTP met voorwaarden op de JSON in het antwoord, DNS, TCP, de status van WireGuard en de geldigheid van het certificaat. Bij minder dan 21 dagen komt er een mail. De HTTP-checks lopen via Traefik, dus één check test de proxy, het certificaat en de service samen. Een mail komt pas na twee mislukte checks op rij, zodat een herstart tijdens een uitrol geen vals alarm geeft.
 
 De schijven bewaakt smartd, en Scrutiny toont de historie. Logs van containers roteren, zodat ze de schijf niet vol laten lopen.
 
 ## Documentatie als runbook
 
-Elk van de twaalf componenten heeft een map met drie documenten:
+Elk van de dertien componenten heeft een map met drie documenten:
 
 - `README.md` beschrijft het opbouwen, van wat je nodig hebt tot een controle aan het eind;
 - `BEHEER.md` beschrijft wat je terugkerend doet, zoals een major-upgrade van Nextcloud;
 - `TROUBLESHOOT.md` geeft per probleem het symptoom zoals je het ziet, met de oorzaak en de oplossing.
 
-Opdrachten in de documentatie moeten letterlijk te plakken zijn. Een script controleert daarom elk bash-blok op syntax en op een `<placeholder>`, omdat bash dat als redirect uitvoert. Vanaf een lege schijf zijn het vier basisstappen, en daarna de twaalf componenten in een vaste volgorde, elk met een controle aan het eind.
+Opdrachten in de documentatie moeten letterlijk te plakken zijn. Een script controleert daarom elk bash-blok op syntax en op een `<placeholder>`, omdat bash dat als redirect uitvoert. Vanaf een lege schijf zijn het vier basisstappen, en daarna de dertien componenten in een vaste volgorde, elk met een controle aan het eind.
 
 ## CI op elke wijziging
 
@@ -80,6 +81,7 @@ Elke push en pull request draait op Ubuntu 24.04, net als de server, met dezelfd
 - de scripts met ShellCheck;
 - de Python-syntax;
 - de 101 unit tests van de nieuwsapp, in een eigen container;
+- de config van ESPHome en de doos van de garagedeur, elk in een eigen container;
 - de hele repo met gitleaks, op secrets die er niet in horen.
 
 Renovate stelt elke maandag één PR voor met alle kleine updates, en een major wacht op akkoord. Images krijgen een digest naast de tag. Drie regex-regels houden versies bij die Renovate anders niet vindt, zoals de `FROM`-regel van het eigen Nextcloud-image. Bij updates van PostgreSQL, Nextcloud en Paperless zet Renovate een waarschuwing in de PR. Mergen doe ik zelf.

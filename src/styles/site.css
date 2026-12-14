@@ -234,7 +234,7 @@ main { padding-block: 2.5rem 3rem; }
 }
 
 .prose { overflow-wrap: break-word; }
-.prose img { max-width: 100%; height: auto; }
+.prose img { max-width: 100%; height: auto; border: 1px solid var(--mv-line); border-radius: var(--mv-radius); }
 
 code { font-family: var(--mv-font-mono); font-size: var(--mv-font-size-code); }
 :not(pre) > code { padding: 0.1em 0.3em; border-radius: var(--mv-radius); background: var(--mv-soft); }
